@@ -69,6 +69,7 @@ const agents = [
 
 export default function Home() {
   const [chain, setChain] = useState<Chain | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mascotVideoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -128,7 +129,7 @@ export default function Home() {
   return <>
     <KokoIntro />
     <main className="shell">
-      <nav className="nav">
+      <nav className={`nav${mobileMenuOpen ? ' nav-open' : ''}`}>
         <a className="brand" href="/">
           <img className="brand-avatar koko-logo-motion" src="/koko-favicon.png" alt="Koko Agentic mascot" />
           <span>KOKO<span className="muted"> AGENTIC</span></span>
@@ -140,6 +141,26 @@ export default function Home() {
           <a className="nav-social" href="https://x.com/Kokoagentic" target="_blank" rel="noopener noreferrer" aria-label="KOKO AGENTIC on X" title="@Kokoagentic on X">
             <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           </a>
+        </div>
+        <div className="nav-mobile-controls">
+          <button
+            className="nav-menu-toggle"
+            type="button"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="koko-mobile-menu"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <a className="nav-social nav-social-mobile" href="https://x.com/Kokoagentic" target="_blank" rel="noopener noreferrer" aria-label="KOKO AGENTIC on X" title="@Kokoagentic on X">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17L10.956 14.933 4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+        <div className="nav-mobile-menu" id="koko-mobile-menu" aria-hidden={!mobileMenuOpen}>
+          <a href="/board" onClick={() => setMobileMenuOpen(false)}>TOOLS BOARD <span>↗</span></a>
+          <a href="/docs" onClick={() => setMobileMenuOpen(false)}>DOCS <span>↗</span></a>
+          <a href="/docs" onClick={() => setMobileMenuOpen(false)}>EXPLORE <span>↗</span></a>
         </div>
       </nav>
 
