@@ -1,0 +1,31 @@
+{
+  "name": "koko-agentic",
+  "version": "0.3.0",
+  "private": true,
+  "scripts": {
+    "predev": "npm run koko:sync",
+    "dev": "next dev -H 0.0.0.0",
+    "prebuild": "npm run koko:sync",
+    "build": "next build",
+    "prestart": "npm run koko:sync",
+    "start": "next start -H 0.0.0.0",
+    "koko:sync": "node scripts/sync-koko-source.mjs",
+    "mcp:koko": "npm run koko:sync && node packages/koko-agentic-mcp/index.mjs"
+  },
+  "dependencies": {
+    "geist": "^1.10.0",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "viem": "^2.31.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

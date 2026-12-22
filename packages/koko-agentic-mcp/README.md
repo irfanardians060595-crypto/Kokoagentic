@@ -1,0 +1,1 @@
+# KOKO AGENTIC MCP\n\nSix read-only tools for Robinhood Chain mainnet (chain 4663): `koko_latest_block`, `koko_wallet_balance`, `koko_token_info`, `koko_token_price`, `koko_contract_verified`, `koko_stock_drift`. Uses stdio. No wallet, key or signing. Start locally with `npm run mcp:koko`.

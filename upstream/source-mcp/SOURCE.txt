@@ -1,0 +1,1 @@
+Original read-only MCP implementation is fetched by scripts/sync-koko-source.mjs into packages/koko-agentic-mcp from the pinned source commit documented in UPSTREAM_NOTES.md. Its protocol identity and package name are rewritten for KOKO AGENTIC.

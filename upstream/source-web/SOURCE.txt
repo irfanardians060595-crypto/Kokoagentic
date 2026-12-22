@@ -1,0 +1,1 @@
+Original browser tool implementation is fetched by scripts/sync-koko-source.mjs into public/koko from the pinned upstream source commit documented in UPSTREAM_NOTES.md.
