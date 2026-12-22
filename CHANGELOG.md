@@ -77,3 +77,10 @@
 - Added `config/koko.config.json` as the single source for KOKO's own token CA. The Home Hero imports it; the generated Board fetches `/koko-config.json`, copied from that same source on every sync.
 - Removed cookie and sessionStorage gating entirely: the intro now appears on each homepage load, so stale browser state cannot silently skip it. Intro timing is controlled by playback start and the eight-second clock; the video ending event no longer shortens it.
 - Kept USDG, DEX, oracle, stock-token and protocol addresses separate because those are external live contracts, not the KOKO token CA.
+
+## Homepage Four Ways In section (2026-12-22)
+
+- Mirrored the Board's four navigation groups on the KOKO homepage.
+- Positioned the section directly after Robinhood Chain network statistics and immediately before KOKO Modules.
+- Kept all 17 tool links pointed at the existing Board routes; no tools or handlers were removed.
+- Added responsive card layout, subdued charcoal/green surfaces, and restrained hover lighting.

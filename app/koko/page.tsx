@@ -10,6 +10,54 @@ type KokoAppConfig = { tokenContractAddress: string | null; tokenExplorerBaseUrl
 const kokoSettings = kokoConfig as KokoAppConfig;
 const KOKO_CA = typeof kokoSettings.tokenContractAddress === 'string' && /^0x[0-9a-fA-F]{40}$/.test(kokoSettings.tokenContractAddress) ? kokoSettings.tokenContractAddress : null;
 
+const fourWays = [
+  {
+    number: '01',
+    title: 'Trade',
+    description: 'Swap at the best route, manage liquidity, and size a trade before you make it.',
+    tools: [
+      ['Protocol', '/protocol'],
+      ['Liquidity Depth', '/liquidity-depth'],
+      ['Stock Drift', '/stock-drift'],
+      ['Checkout Button', '/checkout-button'],
+    ],
+  },
+  {
+    number: '02',
+    title: 'Build agents',
+    description: 'Give an AI the chain: tools, memory, a console and a schedule.',
+    tools: [
+      ['MCP', '/mcp'],
+      ['Model', '/model'],
+      ['Memory', '/memory'],
+      ['Console', '/console'],
+      ['Night Shift', '/night-shift'],
+    ],
+  },
+  {
+    number: '03',
+    title: 'Get paid',
+    description: 'Charge per call, send invoices that settle themselves, prove what you wrote.',
+    tools: [
+      ['x402', '/x402'],
+      ['Smart Invoice', '/smart-invoice'],
+      ['Seal', '/seal'],
+      ['Remotion Kit', '/remotion-kit'],
+    ],
+  },
+  {
+    number: '04',
+    title: 'Check anything',
+    description: 'Read contracts and data straight from the chain before you trust them.',
+    tools: [
+      ['Source Check', '/source-check'],
+      ['Notary', '/notary'],
+      ['Token Gate', '/token-gate'],
+      ['Privacy', '/privacy'],
+    ],
+  },
+] as const;
+
 const agents = [
   { id: 'agent', name: 'KOKO AGENT', role: 'Tool-calling on-chain agent', desc: 'KOKO plans on-chain actions, simulates the full bundle and asks your wallet to sign each step.', status: 'OPEN', symbol: '◉', href: '/agent' },
   { id: 'protocol', name: 'PROTOCOL', role: 'Swap and Uniswap v4 liquidity', desc: 'Swap, pool discovery, pool creation and liquidity positions.', status: 'OPEN', symbol: '⇄', href: '/swap' },
@@ -88,6 +136,23 @@ export default function Home() {
         <div><small>LATEST BLOCK</small><b>{chain?.block || '—'}</b><span>{chain?.status || 'Connecting to RPC'}</span></div>
         <div><small>GAS PRICE</small><b>{chain?.gasPrice || '—'}</b><span>Gwei</span></div>
         <div><small>INTEGRATED TOOLS</small><b>17</b><span>Connected KOKO toolset</span></div>
+      </section>
+
+      <section className="ways-section" aria-labelledby="ways-title">
+        <div className="ways-heading">
+          <span className="ways-eyebrow">FOUR WAYS IN</span>
+          <h2 id="ways-title">Start with what you <em>need.</em></h2>
+        </div>
+        <div className="ways-grid">
+          {fourWays.map((way) => <article className="way-card" key={way.number}>
+            <span className="way-number">{way.number}</span>
+            <h3>{way.title}</h3>
+            <p>{way.description}</p>
+            <ul>
+              {way.tools.map(([name, href]) => <li key={href}><a href={href}>{name}<span aria-hidden="true">→</span></a></li>)}
+            </ul>
+          </article>)}
+        </div>
       </section>
 
       <section id="agents" className="section">

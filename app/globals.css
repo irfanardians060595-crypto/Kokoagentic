@@ -526,3 +526,31 @@ body {
   .heroactions .primary, .heroactions .primary span { transition: none; }
   .heroactions .primary:hover { transform: none; }
 }
+
+
+/* KOKO homepage mirror of the Board's original Four Ways In navigation.
+   Placed between Network Statistics and KOKO Modules, with the same four categories and exact tool routes. */
+.ways-section{padding:88px 0 12px}
+.ways-heading{margin:0 0 34px}
+.ways-eyebrow{display:block;color:#6FA7F2;font:700 10px 'DM Mono',monospace;letter-spacing:.2em}
+.ways-heading h2{margin:12px 0 0;color:#E5E8ED;font:400 clamp(38px,5vw,62px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.045em}
+.ways-heading h2 em{color:#4D8FEA;font-style:italic}
+.ways-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.way-card{position:relative;display:flex;flex-direction:column;min-width:0;min-height:420px;padding:28px 25px 24px;border:1px solid rgba(174,183,196,.24);border-radius:21px;background:linear-gradient(155deg,rgba(22,31,29,.97),rgba(17,25,25,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.025);overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s,background .28s}
+.way-card::before{content:'';position:absolute;inset:-45% auto -45% -70%;width:46%;pointer-events:none;opacity:0;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);transition:transform .65s cubic-bezier(.2,.7,.2,1),opacity .25s}
+.way-card:hover,.way-card:focus-within{transform:translateY(-4px);border-color:rgba(218,231,247,.56);box-shadow:0 14px 32px rgba(0,0,0,.18),0 0 20px rgba(220,232,248,.07),inset 0 1px 0 rgba(255,255,255,.07);background:linear-gradient(155deg,rgba(28,39,39,.99),rgba(19,28,29,.98))}
+.way-card:hover::before,.way-card:focus-within::before{opacity:1;transform:translateX(370%) skewX(-18deg)}
+.way-number{color:#4D8FEA;font:600 11px 'DM Mono',monospace;letter-spacing:.16em}
+.way-card h3{margin:42px 0 10px;color:#E5E8ED;font:400 clamp(25px,2.25vw,34px)/1.12 Georgia,'Times New Roman',serif;letter-spacing:-.035em}
+.way-card p{margin:0 0 20px;color:#AEB7C4;font:400 14px/1.65 Manrope,Arial,sans-serif;min-height:68px}
+.way-card ul{list-style:none;margin:auto 0 0;padding:0;border-top:1px solid rgba(174,183,196,.2)}
+.way-card li{margin:0;padding:0;border-bottom:1px solid rgba(174,183,196,.2)}
+.way-card li a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:43px;color:#D7DEE7;text-decoration:none;font:600 13px/1.35 Manrope,Arial,sans-serif;transition:color .18s,transform .18s}
+.way-card li a span{color:#8493A2;transition:transform .2s,color .2s}
+.way-card li a:hover,.way-card li a:focus-visible{color:#FFFFFF;transform:translateX(2px)}
+.way-card li a:hover span,.way-card li a:focus-visible span{color:#8FB8F0;transform:translateX(4px)}
+.way-card a:focus-visible{outline:2px solid rgba(141,183,242,.82);outline-offset:3px;border-radius:3px}
+@media(max-width:1100px){.ways-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.way-card{min-height:390px}}
+@media(max-width:800px){.ways-section{padding:68px 0 10px}.ways-heading{margin-bottom:26px}.ways-grid{gap:12px}.way-card{padding:24px 20px;min-height:370px}.way-card h3{margin-top:34px;font-size:30px}.way-card p{font-size:13px}}
+@media(max-width:560px){.ways-grid{grid-template-columns:1fr}.way-card{min-height:0;padding:24px 22px}.way-card h3{margin-top:28px}.way-card p{min-height:0;margin-bottom:18px}.way-card ul{margin-top:8px}.way-card li a{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.way-card,.way-card::before,.way-card li a,.way-card li a span{transition:none!important}.way-card:hover,.way-card:focus-within{transform:none}.way-card:hover::before,.way-card:focus-within::before{opacity:0}}

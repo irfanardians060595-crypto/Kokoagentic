@@ -62,3 +62,11 @@ The supplied reference recording shows a dense regular field of small square dot
 - Shared token CA validation accepts only `null` or a 40-hex `0x` address and publishes the same JSON to the Board.
 - Intro no longer uses cookies or sessionStorage to decide visibility; it appears on every homepage mount and cannot be silently skipped by stale browser flags.
 - Source sync script syntax and synthetic patched-board JavaScript syntax were checked. Full Next.js build and runtime browser checks still require dependency installation and running the app locally.
+
+## Homepage Four Ways In mirror (2026-12-22)
+
+- Added the same four Board groups (Trade, Build agents, Get paid, Check anything) to the homepage.
+- Confirmed placement in React source is after `.metrics` and before `#agents` / KOKO Modules.
+- Confirmed all 17 item links match existing Next.js rewrite routes for the static Board.
+- Responsive styles include 4-column desktop, 2-column tablet and 1-column mobile layouts.
+- Full Next.js build/browser test remains pending in the local runtime.
