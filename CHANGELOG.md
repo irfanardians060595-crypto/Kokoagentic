@@ -84,3 +84,6 @@
 - Positioned the section directly after Robinhood Chain network statistics and immediately before KOKO Modules.
 - Kept all 17 tool links pointed at the existing Board routes; no tools or handlers were removed.
 - Added responsive card layout, subdued charcoal/green surfaces, and restrained hover lighting.
+
+## Vercel TypeScript build fix
+- Type the assistant chat line explicitly as `ChatLine` before appending it to the Quick Ask thread, preventing `role` from widening to `string` during Vercel TypeScript compilation.

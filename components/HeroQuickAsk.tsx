@@ -485,7 +485,8 @@ export default function HeroQuickAsk() {
 
       if (!finalAnswer) throw new Error('KOKO could not finish the answer within the tool-call limit. Try a more specific question.');
       setAnswer(finalAnswer);
-      setThread((current) => [...current, { role: 'assistant', text: finalAnswer }].slice(-8));
+      const assistantLine: ChatLine = { role: 'assistant', text: finalAnswer };
+      setThread((current) => [...current, assistantLine].slice(-8));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'The request could not be completed.');
       setThread((current) => current.slice(0, -1));
