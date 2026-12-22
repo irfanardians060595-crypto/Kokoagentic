@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Canopy · KOKO AGENTIC</title>
-<meta property="og:title" content="Canopy · ATLAS"><meta property="og:description" content="Every live Pons token on Robinhood Chain as a tree. Click one to see its roots."><meta name="theme-color" content="#191D24">
+<meta property="og:title" content="Canopy · ATLAS"><meta property="og:description" content="Every live Pons token on Robinhood Chain as a tree. Click one to see its roots."><meta name="theme-color" content="#11151D">
 <meta name="description" content="Every live Pons token on Robinhood Chain as a tree. Click one to see its roots: dev wallet, launch-block buyers, linked wallets and holder concentration.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#191D24;--card:#29313D;--card2:#222B36;--ink:#E5E8ED;--mute:#AEB7C4;--dim:#7D8999;--line:#3A4553;--bd:#465260;--hi:#4D8FEA;--amber:#e0b25c;--rust:#d9785f}
+:root{color-scheme:dark;--bg:#11151D;--card:#252E3A;--card2:#1B2430;--ink:#E5E8ED;--mute:#AEB7C4;--dim:#7D8999;--line:#3A4553;--bd:#465260;--hi:#4D8FEA;--amber:#e0b25c;--rust:#d9785f}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden}
 a{color:inherit}
@@ -195,7 +195,7 @@ function ground(){
 }
 function frame(now){
   tm=now/1000; ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
-  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#191D24");sky.addColorStop(1,"#0c1510");ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,"#11151D");sky.addColorStop(1,"#0c1510");ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
   ground();
   for(const t of trees){ if(!t.img||t.off)continue;
     const grow=t.born?Math.min(1,(tm-t.born)/3):1, sway=Math.sin(tm*.8+t.x*.01)*.012*(1+(t.glow||0)*2);

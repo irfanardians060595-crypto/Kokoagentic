@@ -24,8 +24,8 @@
   const lowPowerHint = window.innerWidth < 760 || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || Boolean(navigator.connection && navigator.connection.saveData);
   // Premium neutral palette: crisp silver highlights with a restrained blue-gray undertone.
   const palette = {
-    silver: [222, 229, 239],
-    blueGray: [132, 157, 190],
+    silver: [236, 241, 248],
+    blueGray: [154, 178, 209],
   };
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const fract = (value) => value - Math.floor(value);
@@ -72,7 +72,7 @@
           ny,
           phase: hash(col + 83, row + 211),
           size: 1.45 + hash(col + 319, row + 79) * 0.9,
-          tone: hash(col + 23, row + 37) < 0.68 ? 'silver' : 'blueGray',
+          tone: hash(col + 23, row + 37) < 0.78 ? 'silver' : 'blueGray',
         });
       }
     }
@@ -107,7 +107,7 @@
       for (let col = 0; col < gridColumns; col += 1) {
         const x = col * spacing + 1.5;
         const noise = hash(col, row);
-        const alpha = 0.115 + noise * 0.085;
+        const alpha = 0.145 + noise * 0.095;
         const color = noise < 0.68 ? palette.silver : palette.blueGray;
         const size = dotSize * (0.88 + noise * 0.25);
         baseContext.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${alpha.toFixed(3)})`;
@@ -144,7 +144,7 @@
       const near = depth * depth;
       const shimmer = 0.88 + (Math.sin(elapsed * 1.18 + particle.phase * 6.283) + 1) * 0.06;
       const size = particle.size * (0.78 + depth * 0.96) * shimmer;
-      const alpha = (0.055 + near * 0.145) * shimmer;
+      const alpha = (0.075 + near * 0.17) * shimmer;
       const color = palette[particle.tone];
       context.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${alpha.toFixed(3)})`;
       context.fillRect(x, y, size, size);
@@ -164,8 +164,8 @@
     const glowY = height * (0.28 + Math.cos(elapsed * 0.062) * 0.07);
     const glowRadius = Math.max(150, Math.min(width, height) * (mobile ? 0.42 : 0.5));
     const blueGlow = context.createRadialGradient(glowX, glowY, 0, glowX, glowY, glowRadius);
-    blueGlow.addColorStop(0, 'rgba(112, 145, 190, 0.055)');
-    blueGlow.addColorStop(0.42, 'rgba(112, 145, 190, 0.022)');
+    blueGlow.addColorStop(0, 'rgba(132, 164, 207, 0.065)');
+    blueGlow.addColorStop(0.42, 'rgba(132, 164, 207, 0.028)');
     blueGlow.addColorStop(1, 'rgba(112, 145, 190, 0)');
     context.fillStyle = blueGlow;
     context.fillRect(0, 0, width, height);
@@ -174,7 +174,7 @@
     const silverY = height * (0.72 + Math.cos(elapsed * 0.058) * 0.055);
     const silverRadius = Math.max(130, Math.min(width, height) * 0.34);
     const silverGlow = context.createRadialGradient(silverX, silverY, 0, silverX, silverY, silverRadius);
-    silverGlow.addColorStop(0, 'rgba(205, 216, 231, 0.026)');
+    silverGlow.addColorStop(0, 'rgba(226, 234, 245, 0.034)');
     silverGlow.addColorStop(1, 'rgba(205, 216, 231, 0)');
     context.fillStyle = silverGlow;
     context.fillRect(0, 0, width, height);
@@ -184,9 +184,9 @@
     const sweepX = travel - height - 180;
     const sheen = context.createLinearGradient(sweepX, 0, sweepX + height * 0.85, height);
     sheen.addColorStop(0, 'rgba(205, 216, 231, 0)');
-    sheen.addColorStop(0.46, 'rgba(205, 216, 231, 0.012)');
-    sheen.addColorStop(0.52, 'rgba(132, 157, 190, 0.038)');
-    sheen.addColorStop(0.58, 'rgba(205, 216, 231, 0.009)');
+    sheen.addColorStop(0.46, 'rgba(226, 234, 245, 0.016)');
+    sheen.addColorStop(0.52, 'rgba(154, 178, 209, 0.043)');
+    sheen.addColorStop(0.58, 'rgba(226, 234, 245, 0.012)');
     sheen.addColorStop(1, 'rgba(205, 216, 231, 0)');
     context.fillStyle = sheen;
     context.fillRect(0, 0, width, height);
@@ -250,7 +250,7 @@
         const offsetY = ny * (push + wave) + nx * swirl;
         const noise = hash(col + 13, row + 29);
         const color = noise < 0.68 ? palette.silver : palette.blueGray;
-        const alpha = clamp(0.045 + influence * 0.17, 0, 0.22);
+        const alpha = clamp(0.055 + influence * 0.18, 0, 0.235);
         const size = dotSize * (0.88 + influence * 0.34 + noise * 0.06);
         context.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${alpha.toFixed(3)})`;
         context.fillRect(px + offsetX, py + offsetY, size, size);

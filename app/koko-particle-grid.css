@@ -1,6 +1,6 @@
 /* Global KOKO square-particle matrix background. */
 html, body { min-height: 100%; }
-body { isolation: isolate; }
+body { isolation: isolate; background-color: #11151D !important; }
 #koko-particle-grid-canvas {
   position: fixed !important;
   inset: 0 !important;
@@ -9,7 +9,7 @@ body { isolation: isolate; }
   width: 100vw;
   height: 100vh;
   pointer-events: none !important;
-  opacity: .9;
+  opacity: .97;
   background: transparent !important;
   mix-blend-mode: screen;
   contain: strict;

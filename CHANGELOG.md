@@ -101,3 +101,9 @@
 - Added subtle parallax drift, particle shimmer, diffuse ambient glows, and a slow diagonal sheen.
 - Reduced mobile particle workload and frame rate to preserve smooth video playback.
 - Added a smaller mobile intro video source and deferred the transparent hero mascot video until the intro completes.
+
+## 2026-12-22 — Deep Charcoal / Brighter Dot Grid
+- Darkened the global page background from `#191D24` to `#11151D` across homepage and synced Board pages.
+- Shifted raised surfaces to deeper blue-charcoal tones while preserving readable separation.
+- Increased the square particle matrix toward soft white/silver and slightly strengthened particle opacity; blue-gray remains as a restrained secondary tone.
+- Kept all video assets, intro timing, mascot video, routes, and Quick Ask behavior unchanged.
