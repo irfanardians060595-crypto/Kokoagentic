@@ -9,7 +9,7 @@ body { isolation: isolate; }
   width: 100vw;
   height: 100vh;
   pointer-events: none !important;
-  opacity: .76;
+  opacity: .9;
   background: transparent !important;
   mix-blend-mode: screen;
   contain: strict;

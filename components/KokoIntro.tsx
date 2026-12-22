@@ -41,6 +41,8 @@ export default function KokoIntro() {
     const finish = () => {
       if (cancelled || finishedRef.current) return;
       finishedRef.current = true;
+      // Stop intro decoding before the hero mascot video starts.
+      videoRef.current?.pause();
       notifyIntroComplete();
       setShow(false);
     };
@@ -205,11 +207,12 @@ export default function KokoIntro() {
       muted
       playsInline
       preload="auto"
-      poster="/koko-intro.png"
+      poster="/koko-intro.webp"
       aria-hidden="true"
       onPlay={() => startClockRef.current?.()}
       onError={() => setPlaybackBlocked(true)}
     >
+      <source src="/koko-intro-mobile.mp4" type="video/mp4" media="(max-width: 760px)" />
       <source src="/koko-intro.mp4" type="video/mp4" />
     </video>
     <div className="koko-intro-shade" />

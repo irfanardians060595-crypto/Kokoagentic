@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import KokoIntro from '@/components/KokoIntro';
 import HeroScrambleTitle from '@/components/HeroScrambleTitle';
 import HeroQuickAsk from '@/components/HeroQuickAsk';
@@ -69,12 +69,60 @@ const agents = [
 
 export default function Home() {
   const [chain, setChain] = useState<Chain | null>(null);
+  const mascotVideoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     fetch('/api/chain')
       .then((response) => response.json())
       .then(setChain)
       .catch(() => setChain(null));
+  }, []);
+
+  useEffect(() => {
+    const video = mascotVideoRef.current;
+    if (!video) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) return;
+
+    let introFinished = false;
+    let inView = false;
+    const playWhenReady = () => {
+      if (!introFinished || !inView || document.hidden || reducedMotion) return;
+      if (!video.paused) return;
+      void video.play().catch(() => {
+        // Keep the poster visible if the browser declines playback.
+      });
+    };
+
+    const onIntroComplete = () => {
+      introFinished = true;
+      playWhenReady();
+    };
+    const onVisibilityChange = () => {
+      if (document.hidden) video.pause();
+      else playWhenReady();
+    };
+
+    const observer = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(([entry]) => {
+          inView = Boolean(entry?.isIntersecting);
+          if (inView) playWhenReady();
+          else video.pause();
+        }, { threshold: 0.05 })
+      : null;
+
+    observer?.observe(video);
+    if (!observer) inView = true;
+    window.addEventListener('koko:intro:complete', onIntroComplete);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    return () => {
+      window.removeEventListener('koko:intro:complete', onIntroComplete);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      observer?.disconnect();
+      video.pause();
+    };
   }, []);
 
   return <>
@@ -114,13 +162,13 @@ export default function Home() {
           <div className="mascot-stage">
             <div className="mascot-glow" />
             <video
+              ref={mascotVideoRef}
               className="hero-mascot hero-mascot-video"
-              autoPlay
               muted
               loop
               playsInline
-              preload="auto"
-              poster="/hero-koko-poster.png"
+              preload="none"
+              poster="/hero-koko-poster.webp"
               aria-label="Koko Agentic mascot animation"
             >
               <source src="/hero-koko-transparent.webm" type="video/webm" />

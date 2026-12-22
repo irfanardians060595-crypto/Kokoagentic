@@ -94,3 +94,10 @@
 
 ## Vercel TypeScript build fix
 - Type the assistant chat line explicitly as `ChatLine` before appending it to the Quick Ask thread, preventing `role` from widening to `string` during Vercel TypeScript compilation.
+
+
+## Premium background motion + mobile playback scheduling
+- Increased square particle contrast and size using silver and blue-gray tones.
+- Added subtle parallax drift, particle shimmer, diffuse ambient glows, and a slow diagonal sheen.
+- Reduced mobile particle workload and frame rate to preserve smooth video playback.
+- Added a smaller mobile intro video source and deferred the transparent hero mascot video until the intro completes.

@@ -70,3 +70,15 @@ The supplied reference recording shows a dense regular field of small square dot
 - Confirmed all 17 item links match existing Next.js rewrite routes for the static Board.
 - Responsive styles include 4-column desktop, 2-column tablet and 1-column mobile layouts.
 - Full Next.js build/browser test remains pending in the local runtime.
+
+
+## 2026-12-22 — Premium particle motion and mobile video playback
+
+- `public/koko-particle-grid.js`: Node syntax check passed. The renderer keeps one cached base canvas, increases square-dot size/contrast, adds slow perspective drift, per-dot shimmer, two low-opacity ambient glows and a diagonal sheen. Mobile is capped at 21 FPS with fewer moving dots; desktop remains capped at 30 FPS.
+- `app/koko-particle-grid.css` and `public/koko-particle-grid.css` are synchronized and parsed successfully.
+- `components/KokoIntro.tsx`: TSX transpile passed. Phones (up to 760 px) select an 8-second 640x360 H.264 / 18 FPS mobile intro (about 0.44 MB); desktop keeps the original 1280x720 / 24 FPS intro. The intro video is paused before the completion event starts the hero video.
+- `app/koko/page.tsx`: TSX transpile passed. The transparent hero WebM now uses `preload=none` and starts only after `koko:intro:complete`; it pauses when offscreen or when the tab is hidden, and resumes when visible.
+- The mobile hero WebM test encode was intentionally not used because inspection showed an opaque black background (it would hide the website background). The accepted transparent WebM remains the source.
+- WebP posters were generated for the intro and hero to reduce poster downloads.
+- The strict ChatLine updater regression test passed; the previous Vercel type error fix remains present.
+- Full Next.js production build and live browser playback were not run in this environment. A headless Chromium screenshot attempt timed out, so the final playback feel must still be checked on a real phone.

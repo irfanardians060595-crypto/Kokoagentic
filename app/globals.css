@@ -38,7 +38,7 @@
 @keyframes kokoScrambleLock{0%{opacity:.3;transform:translateY(5px) scale(.94);filter:blur(3px)}65%{opacity:1;transform:translateY(-1px) scale(1.045);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @keyframes kokoIntroProgress{to{width:100%}}
 @media(max-width:640px){.koko-intro-video{object-position:center center}.koko-intro-brand{top:50%;gap:12px;width:100%;padding:0 10px}.koko-intro-title{font-size:clamp(29px,7.2vw,46px);letter-spacing:.065em}.koko-intro-letter{min-width:.49em}.koko-intro-letter.is-space{min-width:.3em}.koko-intro-tagline{font-size:8px;letter-spacing:.2em}.koko-intro-skip{right:12px;top:12px;padding:8px 11px;font-size:9px}}
-@media(prefers-reduced-motion:reduce){.koko-intro{transition:none}.koko-intro-video{display:none}.koko-intro{background:#191D24 url('/koko-intro.png') center/cover no-repeat}.koko-intro-title{opacity:1}.koko-intro-letter{animation:none;opacity:1;transform:none;filter:none}.koko-intro-tagline{opacity:1;transform:none}.koko-intro-progress i{animation:none;width:100%}}
+@media(prefers-reduced-motion:reduce){.koko-intro{transition:none}.koko-intro-video{display:none}.koko-intro{background:#191D24 url('/koko-intro.webp') center/cover no-repeat}.koko-intro-title{opacity:1}.koko-intro-letter{animation:none;opacity:1;transform:none;filter:none}.koko-intro-tagline{opacity:1;transform:none}.koko-intro-progress i{animation:none;width:100%}}
 
 /* KOKO modules: soft clean-light cards, tuned for the dark particle-grid canvas. */
 .agentgrid > .agent {

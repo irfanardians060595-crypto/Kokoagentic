@@ -21,9 +21,11 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const lowPowerHint = window.innerWidth < 760 || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || Boolean(navigator.connection && navigator.connection.saveData);
+  // Premium neutral palette: crisp silver highlights with a restrained blue-gray undertone.
   const palette = {
-    blue: [184, 198, 218],
-    green: [143, 160, 151],
+    silver: [222, 229, 239],
+    blueGray: [132, 157, 190],
   };
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const fract = (value) => value - Math.floor(value);
@@ -32,8 +34,9 @@
   let width = 0;
   let height = 0;
   let dpr = 1;
-  let spacing = 7.6;
-  let dotSize = 1.22;
+  let spacing = 12.2;
+  let dotSize = 2.4;
+  let frameInterval = 1000 / 30;
   let frameId = 0;
   let lastFrameTime = 0;
   let elapsed = 0;
@@ -57,8 +60,8 @@
   function makeTunnelParticles() {
     // A regular square matrix is projected out from a vanishing point. Each
     // particle keeps its grid identity while its depth advances toward camera.
-    const columns = width < 760 ? 25 : 43;
-    const rows = width < 760 ? 15 : 25;
+    const columns = width < 760 ? 19 : 35;
+    const rows = width < 760 ? 11 : 20;
     particles = [];
     for (let row = 0; row < rows; row += 1) {
       for (let col = 0; col < columns; col += 1) {
@@ -68,8 +71,8 @@
           nx,
           ny,
           phase: hash(col + 83, row + 211),
-          size: 0.78 + hash(col + 319, row + 79) * 0.58,
-          tone: hash(col + 23, row + 37) < 0.72 ? 'blue' : 'green',
+          size: 1.45 + hash(col + 319, row + 79) * 0.9,
+          tone: hash(col + 23, row + 37) < 0.68 ? 'silver' : 'blueGray',
         });
       }
     }
@@ -78,9 +81,12 @@
   function drawBaseGrid() {
     width = Math.max(1, window.innerWidth);
     height = Math.max(1, window.innerHeight);
-    dpr = Math.min(width < 760 ? 1 : 1.12, Math.max(1, window.devicePixelRatio || 1));
-    spacing = width < 760 ? 8.4 : 7.6;
-    dotSize = width < 760 ? 1.08 : 1.22;
+    dpr = Math.min(width < 760 ? 0.92 : 1.08, Math.max(1, window.devicePixelRatio || 1));
+    // Larger square dots are easier to see on mobile. Wider spacing plus fewer
+    // moving perspective particles offsets the added contrast cost.
+    spacing = width < 760 ? 12 : 14;
+    dotSize = width < 760 ? 2.25 : 2.55;
+    frameInterval = width < 760 || lowPowerHint ? 1000 / 21 : 1000 / 30;
 
     const pixelWidth = Math.round(width * dpr);
     const pixelHeight = Math.round(height * dpr);
@@ -101,9 +107,10 @@
       for (let col = 0; col < gridColumns; col += 1) {
         const x = col * spacing + 1.5;
         const noise = hash(col, row);
-        const alpha = 0.030 + noise * 0.036;
-        const size = dotSize * (0.86 + noise * 0.24);
-        baseContext.fillStyle = `rgba(218, 224, 233, ${alpha.toFixed(3)})`;
+        const alpha = 0.115 + noise * 0.085;
+        const color = noise < 0.68 ? palette.silver : palette.blueGray;
+        const size = dotSize * (0.88 + noise * 0.25);
+        baseContext.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${alpha.toFixed(3)})`;
         baseContext.fillRect(x, y, size, size);
       }
     }
@@ -115,28 +122,74 @@
     if (reducedMotion || particles.length === 0) return;
     const centerX = width * 0.5;
     const centerY = height * 0.5;
-    const spreadX = width * 0.55;
-    const spreadY = height * 0.55;
-    const speed = 0.105; // one full travel cycle in about 9.5 seconds
+    const spreadX = width * 0.56;
+    const spreadY = height * 0.56;
+    const speed = width < 760 ? 0.115 : 0.135;
 
     context.save();
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
     context.globalCompositeOperation = 'screen';
     for (const particle of particles) {
       const depth = (particle.phase + elapsed * speed) % 1;
-      // Dots start near the middle and expand outward as they approach the viewer.
-      const scale = 0.075 + depth * 1.28;
-      const x = centerX + particle.nx * spreadX * scale;
-      const y = centerY + particle.ny * spreadY * scale;
-      if (x < -4 || x > width + 4 || y < -4 || y > height + 4) continue;
+      // A perspective field expands out from the vanishing point toward the viewer.
+      const breathing = 1 + Math.sin(elapsed * 0.42 + particle.phase * Math.PI * 2) * 0.012;
+      const scale = (0.075 + depth * 1.28) * breathing;
+      const driftX = Math.sin(elapsed * 0.16 + particle.phase * 5.2) * (width < 760 ? 1.1 : 1.8);
+      const driftY = Math.cos(elapsed * 0.13 + particle.phase * 4.1) * (width < 760 ? 0.8 : 1.25);
+      const x = centerX + particle.nx * spreadX * scale + driftX;
+      const y = centerY + particle.ny * spreadY * scale + driftY;
+      if (x < -5 || x > width + 5 || y < -5 || y > height + 5) continue;
 
+      // Each dot has a slow individual shimmer; no flashes or high-contrast white bursts.
       const near = depth * depth;
-      const size = particle.size * (0.7 + depth * 0.78);
-      const alpha = 0.016 + near * 0.082;
+      const shimmer = 0.88 + (Math.sin(elapsed * 1.18 + particle.phase * 6.283) + 1) * 0.06;
+      const size = particle.size * (0.78 + depth * 0.96) * shimmer;
+      const alpha = (0.055 + near * 0.145) * shimmer;
       const color = palette[particle.tone];
       context.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${alpha.toFixed(3)})`;
       context.fillRect(x, y, size, size);
     }
+    context.restore();
+  }
+
+  function drawAmbientMotion(now) {
+    if (reducedMotion) return;
+    context.save();
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    context.globalCompositeOperation = 'screen';
+
+    // Two broad, slow-moving ambient fields add depth without placing glow on top of text.
+    const mobile = width < 760;
+    const glowX = width * (0.22 + Math.sin(elapsed * 0.075) * 0.12);
+    const glowY = height * (0.28 + Math.cos(elapsed * 0.062) * 0.07);
+    const glowRadius = Math.max(150, Math.min(width, height) * (mobile ? 0.42 : 0.5));
+    const blueGlow = context.createRadialGradient(glowX, glowY, 0, glowX, glowY, glowRadius);
+    blueGlow.addColorStop(0, 'rgba(112, 145, 190, 0.055)');
+    blueGlow.addColorStop(0.42, 'rgba(112, 145, 190, 0.022)');
+    blueGlow.addColorStop(1, 'rgba(112, 145, 190, 0)');
+    context.fillStyle = blueGlow;
+    context.fillRect(0, 0, width, height);
+
+    const silverX = width * (0.78 - Math.sin(elapsed * 0.052) * 0.09);
+    const silverY = height * (0.72 + Math.cos(elapsed * 0.058) * 0.055);
+    const silverRadius = Math.max(130, Math.min(width, height) * 0.34);
+    const silverGlow = context.createRadialGradient(silverX, silverY, 0, silverX, silverY, silverRadius);
+    silverGlow.addColorStop(0, 'rgba(205, 216, 231, 0.026)');
+    silverGlow.addColorStop(1, 'rgba(205, 216, 231, 0)');
+    context.fillStyle = silverGlow;
+    context.fillRect(0, 0, width, height);
+
+    // A low-energy diagonal sheen travels slowly across the grid like a studio light.
+    const travel = (elapsed * (mobile ? 20 : 28)) % (width + height + 360);
+    const sweepX = travel - height - 180;
+    const sheen = context.createLinearGradient(sweepX, 0, sweepX + height * 0.85, height);
+    sheen.addColorStop(0, 'rgba(205, 216, 231, 0)');
+    sheen.addColorStop(0.46, 'rgba(205, 216, 231, 0.012)');
+    sheen.addColorStop(0.52, 'rgba(132, 157, 190, 0.038)');
+    sheen.addColorStop(0.58, 'rgba(205, 216, 231, 0.009)');
+    sheen.addColorStop(1, 'rgba(205, 216, 231, 0)');
+    context.fillStyle = sheen;
+    context.fillRect(0, 0, width, height);
     context.restore();
   }
 
@@ -196,8 +249,8 @@
         const offsetX = nx * (push + wave) - ny * swirl;
         const offsetY = ny * (push + wave) + nx * swirl;
         const noise = hash(col + 13, row + 29);
-        const color = noise < 0.68 ? palette.blue : palette.green;
-        const alpha = clamp(0.028 + influence * 0.15, 0, 0.19);
+        const color = noise < 0.68 ? palette.silver : palette.blueGray;
+        const alpha = clamp(0.045 + influence * 0.17, 0, 0.22);
         const size = dotSize * (0.88 + influence * 0.34 + noise * 0.06);
         context.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${alpha.toFixed(3)})`;
         context.fillRect(px + offsetX, py + offsetY, size, size);
@@ -210,7 +263,10 @@
     context.setTransform(1, 0, 0, 1, 0, 0);
     context.globalCompositeOperation = 'source-over';
     context.clearRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(baseCanvas, 0, 0);
+    // A sub-pixel camera drift gives the static matrix a subtle parallax feel.
+    const driftX = reducedMotion ? 0 : Math.sin(elapsed * 0.095) * dpr * 1.6;
+    const driftY = reducedMotion ? 0 : Math.cos(elapsed * 0.082) * dpr * 1.1;
+    context.drawImage(baseCanvas, driftX, driftY);
   }
 
   function stop() {
@@ -222,7 +278,7 @@
   function frame(now) {
     frameId = 0;
     if (disposed || document.hidden) return;
-    if (lastFrameTime && now - lastFrameTime < 1000 / 30) {
+    if (lastFrameTime && now - lastFrameTime < frameInterval) {
       frameId = window.requestAnimationFrame(frame);
       return;
     }
@@ -233,6 +289,7 @@
 
     renderStill();
     drawTunnelField(now);
+    drawAmbientMotion(now);
     drawCursorField(now);
     frameId = window.requestAnimationFrame(frame);
   }
