@@ -1,3 +1,10 @@
+## Vercel build + Four Ways In visual patch
+
+- Explicitly type the Hero Quick Ask assistant-thread updater as `ChatLine[]` to prevent TypeScript from widening the `role` field to `string` during Vercel production builds.
+- Restyle the Four Ways In cards to neutral charcoal/blue-gray so they match the KOKO Modules cards instead of carrying the earlier green cast.
+- Add subtle white walking-sequence silhouettes behind the Four Ways In card content; the silhouettes remain decorative, low-contrast and non-interactive.
+- Preserve all Four Ways In links, homepage sections, KOKO modules, board routes, intro, video mascot, Quick Ask catalogue and read-only tools.
+
 # Changelog
 
 ## 0.3.0
